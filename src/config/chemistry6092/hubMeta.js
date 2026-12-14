@@ -1,4 +1,9 @@
-import { OFFICIAL_SYLLABUS_PDF, PERIODIC_TABLE_PDF } from './constants'
+import {
+  OFFICIAL_SYLLABUS_PDF,
+  PERIODIC_TABLE_PDF,
+  COMB_SCI_CHEM_PAPER_3_2026_PDF,
+  COMB_SCI_CHEM_PAPER_3_SOLUTIONS_2026_PDF,
+} from './constants'
 
 export const CHEMISTRY_RESOURCES = [
   {
@@ -24,14 +29,17 @@ export const CHEMISTRY_RESOURCES = [
     icon: '🧪',
   },
   {
-    id: 'paper-2026',
-    title: '2026 O Level Chemistry Paper & Solutions',
-    description: 'Exam paper and worked solutions for revision and examination preparation.',
-    buttonLabel: 'Coming Soon',
-    status: 'coming-soon',
-    href: null,
+    id: 'comb-sci-chem-paper-3-2026',
+    title: '2026 Combined Science (Chemistry) Paper 3',
+    description:
+      'O Level Combined Science — Chemistry Paper 3 for revision. Download the question paper and worked answers below.',
+    status: 'available',
     accent: 'pink',
     icon: '📝',
+    downloads: [
+      { label: 'Paper 3', href: COMB_SCI_CHEM_PAPER_3_2026_PDF },
+      { label: 'Paper 3 Solutions', href: COMB_SCI_CHEM_PAPER_3_SOLUTIONS_2026_PDF },
+    ],
   },
 ]
 

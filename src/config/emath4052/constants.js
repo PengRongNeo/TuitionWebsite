@@ -7,5 +7,9 @@ export const SYLLABUS_YEAR = '2026'
 
 export const PROGRESS_STORAGE_KEY = 'tuition-pioneer-emath4052-topic-progress'
 
-/** Hosted formula list (served from /public/emath/) */
+/** Hosted downloads (served from /public/emath/) */
 export const FORMULA_LIST_PDF = '/emath/formula-list.pdf'
+export const PAPER_1_2026_PDF = '/emath/paper-1-2026.pdf'
+export const PAPER_1_SOLUTIONS_2026_PDF = '/emath/paper-1-solutions-2026.pdf'
+export const PAPER_2_2026_PDF = '/emath/paper-2-2026.pdf'
+export const PAPER_2_SOLUTIONS_2026_PDF = '/emath/paper-2-solutions-2026.pdf'

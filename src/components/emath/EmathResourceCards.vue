@@ -13,8 +13,20 @@
           <h3 class="chem-resource-card__title">{{ item.title }}</h3>
           <p v-if="item.subtitle" class="chem-resource-card__subtitle">{{ item.subtitle }}</p>
           <p class="chem-resource-card__desc">{{ item.description }}</p>
+          <ul v-if="item.downloads?.length" class="chem-resource-downloads" role="list">
+            <li v-for="file in item.downloads" :key="file.href">
+              <a
+                :href="file.href"
+                class="chem-resource-downloads__link emath-resource-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ file.label }}
+              </a>
+            </li>
+          </ul>
           <a
-            v-if="item.status === 'available' && item.href"
+            v-else-if="item.status === 'available' && item.href"
             :href="item.href"
             class="btn btn-primary chem-resource-card__btn emath-resource-btn"
             target="_blank"
@@ -96,6 +108,33 @@ const resources = EMATH_RESOURCES
 
 .emath-resource-btn {
   background: linear-gradient(135deg, var(--color-orange), #ff7799);
+}
+
+.chem-resource-downloads {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.chem-resource-downloads__link {
+  display: block;
+  text-align: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(135deg, var(--color-orange), #ff7799);
+  transition: opacity var(--transition-fast);
+}
+
+.chem-resource-downloads__link:hover {
+  opacity: 0.92;
 }
 
 .chem-resource-card__soon {

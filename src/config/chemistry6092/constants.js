@@ -7,5 +7,8 @@ export const SYLLABUS_YEAR = '2026'
 
 export const PROGRESS_STORAGE_KEY = 'tuition-pioneer-chemistry6092-topic-progress'
 
-/** Hosted periodic table reference (served from /public/chemistry/) */
+/** Hosted downloads (served from /public/chemistry/) */
 export const PERIODIC_TABLE_PDF = '/chemistry/periodic-table.pdf'
+export const COMB_SCI_CHEM_PAPER_3_2026_PDF = '/chemistry/comb-sci-chem-paper-3-2026.pdf'
+export const COMB_SCI_CHEM_PAPER_3_SOLUTIONS_2026_PDF =
+  '/chemistry/comb-sci-chem-paper-3-solutions-2026.pdf'

@@ -1,4 +1,11 @@
-import { OFFICIAL_SYLLABUS_PDF, FORMULA_LIST_PDF } from './constants'
+import {
+  OFFICIAL_SYLLABUS_PDF,
+  FORMULA_LIST_PDF,
+  PAPER_1_2026_PDF,
+  PAPER_1_SOLUTIONS_2026_PDF,
+  PAPER_2_2026_PDF,
+  PAPER_2_SOLUTIONS_2026_PDF,
+} from './constants'
 
 export const EMATH_RESOURCES = [
   {
@@ -27,12 +34,16 @@ export const EMATH_RESOURCES = [
     id: 'papers-2026',
     title: '2026 O Level E-Math Paper 1 & 2 with Solutions',
     description:
-      'Paper 1, Paper 2 and worked solutions for revision. Separate downloads will be provided when available.',
-    buttonLabel: 'Coming Soon',
-    status: 'coming-soon',
-    href: null,
+      'Paper 1, Paper 2 and worked solutions for revision. Download each file separately below.',
+    status: 'available',
     accent: 'pink',
     icon: '📝',
+    downloads: [
+      { label: 'Paper 1', href: PAPER_1_2026_PDF },
+      { label: 'Paper 1 Solutions', href: PAPER_1_SOLUTIONS_2026_PDF },
+      { label: 'Paper 2', href: PAPER_2_2026_PDF },
+      { label: 'Paper 2 Solutions', href: PAPER_2_SOLUTIONS_2026_PDF },
+    ],
   },
 ]
 

@@ -7,5 +7,7 @@ export const SYLLABUS_YEAR = '2026'
 
 export const PROGRESS_STORAGE_KEY = 'tuition-pioneer-amath4049-topic-progress'
 
-/** Hosted formula list (served from /public/amath/) */
+/** Hosted downloads (served from /public/amath/) */
 export const FORMULA_LIST_PDF = '/amath/formula-list.pdf'
+export const PAPER_1_2026_PDF = '/amath/paper-1-2026.pdf'
+export const PAPER_1_SOLUTIONS_2026_PDF = '/amath/paper-1-solutions-2026.pdf'

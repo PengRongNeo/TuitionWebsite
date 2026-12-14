@@ -14,8 +14,20 @@
           <p v-if="item.subtitle" class="chem-resource-card__subtitle">{{ item.subtitle }}</p>
           <p class="chem-resource-card__desc">{{ item.description }}</p>
           <p v-if="item.note" class="chem-resource-card__note">{{ item.note }}</p>
+          <ul v-if="item.downloads?.length" class="chem-resource-downloads" role="list">
+            <li v-for="file in item.downloads" :key="file.href">
+              <a
+                :href="file.href"
+                class="chem-resource-downloads__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ file.label }}
+              </a>
+            </li>
+          </ul>
           <a
-            v-if="item.status === 'available' && item.href"
+            v-else-if="item.status === 'available' && item.href"
             :href="item.href"
             class="btn btn-primary chem-resource-card__btn"
             target="_blank"
@@ -100,6 +112,33 @@ const resources = CHEMISTRY_RESOURCES
 .chem-resource-card__btn {
   align-self: flex-start;
   text-decoration: none;
+}
+
+.chem-resource-downloads {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.chem-resource-downloads__link {
+  display: block;
+  text-align: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(135deg, var(--color-orange), #ff9933);
+  transition: opacity var(--transition-fast);
+}
+
+.chem-resource-downloads__link:hover {
+  opacity: 0.92;
 }
 
 .chem-resource-card__soon {

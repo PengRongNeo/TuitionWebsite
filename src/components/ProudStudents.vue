@@ -2,35 +2,48 @@
   <section id="results" class="proud-students section">
     <div class="container">
       <h2 class="section-title">🌟 Proud Student Achievements</h2>
-      
-      <div class="achievements-carousel">
-        <Swiper
-          :modules="[Pagination, Navigation, Autoplay]"
-          :slides-per-view="slidesPerView"
-          :space-between="30"
-          :pagination="{ 
-            clickable: true,
-            dynamicBullets: true
-          }"
-          navigation
-          :autoplay="{ delay: 2000, disableOnInteraction: false }"
-          class="achievements-swiper"
-        >
-          <SwiperSlide v-for="(student, index) in students" :key="index">
-            <div class="student-card card">
-              <div class="achievement-badge">
-                <span class="achievement-icon">🏆</span>
-              </div>
-              <div class="student-info">
-                <h3 class="student-name">{{ student.name }}</h3>
-                <p class="student-school">{{ student.school }}</p>
-                <div class="achievement-details">
-                  <span class="achievement-text">{{ student.achievement }}</span>
+
+      <div
+        v-for="group in achievementGroups"
+        :key="group.id"
+        class="achievement-group"
+      >
+        <h3 class="achievement-group-title">{{ group.title }}</h3>
+        <div class="achievements-carousel">
+          <Swiper
+            :modules="[Pagination, Navigation, Autoplay]"
+            :slides-per-view="slidesPerView"
+            :space-between="30"
+            :pagination="{
+              clickable: true,
+              dynamicBullets: true,
+            }"
+            navigation
+            :autoplay="{ delay: 2000, disableOnInteraction: false }"
+            class="achievements-swiper"
+          >
+            <SwiperSlide
+              v-for="(student, index) in group.students"
+              :key="`${group.id}-${index}`"
+            >
+              <div class="student-card card">
+                <span class="student-year" :aria-label="`Results ${student.year}`">
+                  <span class="student-year__value">{{ student.year }}</span>
+                </span>
+                <div class="achievement-badge">
+                  <span class="achievement-icon">🏆</span>
+                </div>
+                <div class="student-info">
+                  <h4 class="student-name">{{ student.name }}</h4>
+                  <p class="student-school">{{ student.school }}</p>
+                  <div class="achievement-details">
+                    <span class="achievement-text">{{ student.achievement }}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </SwiperSlide>
-        </Swiper>
+            </SwiperSlide>
+          </Swiper>
+        </div>
       </div>
 
       <div class="results-cta">
@@ -56,15 +69,9 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 
-const students = [
-  { name: "Yong Xuan Kee", school: "Jurong West Primary School", achievement: "AL6 for PSLE, Top 4 in cohort" },
-  { name: "Lucas Choon Chen Rui", school: "Jurong West Primary School", achievement: "AL6 for PSLE, Top 4 in cohort" },
-  { name: "Caton Ng", school: "St Anthony's Primary School", achievement: "AL6 to AL2 in Math and Science for PSLE" },
-  { name: "Christine Yap Ying Xin", school: "Xingnan Primary School", achievement: "AL7 to AL4 in 3 Months" },
-  { name: "Adiv Fikri", school: "Yuan Ching Secondary School", achievement: "C5 Prelims to A2 in O Level Additional Math" },
-  { name: "Jaycia Ng", school: "Juying Secondary School", achievement: "F9 in Sec 3 to A2 in N Level Math" },
-  { name: "Ong Jing Xuan", school: "Jurong Secondary School", achievement: "9 Points for N Levels, A2 for Math and Science" },
-]
+import { STUDENT_ACHIEVEMENT_GROUPS } from '@/config/studentAchievements.js'
+
+const achievementGroups = STUDENT_ACHIEVEMENT_GROUPS
 
 const slidesPerView = ref(1)
 onMounted(() => {
@@ -93,8 +100,34 @@ onMounted(() => {
   z-index: -1;
 }
 
-.achievements-carousel {
+.achievement-group {
   margin-top: var(--spacing-3xl);
+}
+
+.achievement-group:first-of-type {
+  margin-top: var(--spacing-2xl);
+}
+
+.achievement-group-title {
+  margin: 0 0 var(--spacing-lg);
+  text-align: center;
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.achievement-group-title::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin: var(--spacing-sm) auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+}
+
+.achievements-carousel {
   position: relative;
 }
 
@@ -135,6 +168,52 @@ onMounted(() => {
 
 .student-card:hover::before {
   opacity: 1;
+}
+
+.student-year {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.28) 0%,
+    rgba(255, 153, 153, 0.14) 45%,
+    rgba(153, 204, 255, 0.32) 100%
+  );
+  border: 1px solid rgba(255, 215, 0, 0.55);
+  box-shadow:
+    0 2px 8px rgba(255, 153, 51, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.student-year__value {
+  font-family: var(--font-family-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  background: linear-gradient(135deg, #c99000, var(--color-orange), var(--primary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.student-card:hover .student-year {
+  border-color: rgba(255, 153, 51, 0.5);
+  box-shadow:
+    0 3px 12px rgba(255, 153, 51, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transform: translateY(-1px);
 }
 
 .achievement-badge {
